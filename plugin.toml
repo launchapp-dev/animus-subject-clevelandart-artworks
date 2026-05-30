@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-clevelandart-artworks"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Cleveland Museum of Art artwork subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-clevelandart-artworks"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "clevelandart.artwork/list",
+  "clevelandart.artwork/get",
+  "clevelandart.artwork/schema",
+  "health/check",
+]
+subject_kinds = ["clevelandart.artwork"]
+
+[[env]]
+key = "CLEVELANDART_QUERY"
+description = "Optional Cleveland Museum of Art artwork search query. Defaults to monet."
+required = false
+
+[[env]]
+key = "CLEVELANDART_API_URL"
+description = "Optional Cleveland Museum of Art API base URL. Defaults to https://openaccess-api.clevelandart.org/api."
+required = false
+
+[[env]]
+key = "CLEVELANDART_LOCAL_QUERY"
+description = "Optional local text query applied to artworks after fetch."
+required = false
+
+[[env]]
+key = "CLEVELANDART_LIMIT"
+description = "Optional maximum artwork count from 1 to 50. Defaults to 10."
+required = false
+
+[[env]]
+key = "CLEVELANDART_HAS_IMAGE"
+description = "Optional boolean for requiring artworks with a web image asset. Defaults to true."
+required = false
+
+[[env]]
+key = "CLEVELANDART_CC0"
+description = "Optional boolean for filtering to CC0 Open Access artworks. Defaults to true."
+required = false
+
+[[env]]
+key = "CLEVELANDART_DEPARTMENT"
+description = "Optional Cleveland Museum of Art department filter."
+required = false
+
+[[env]]
+key = "CLEVELANDART_TYPE"
+description = "Optional Cleveland Museum of Art artwork type filter."
+required = false
